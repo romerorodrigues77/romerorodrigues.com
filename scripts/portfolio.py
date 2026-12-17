@@ -240,10 +240,14 @@ def validate(rows):
 # ---------------------------------------------------------------- dados -> HTML
 
 PT_MARCAS = re.compile(r"[ãõçáéíóúâêô]|\b(de|da|do|das|dos|para|com|em|que|uma|não|compra|como)\b", re.I)
+# Palavras que só o espanhol usa (matérias de empresas fora do Brasil, ex.: Forbes Colombia).
+ES_MARCAS = re.compile(r"[ñ¿¡]|\b(el|los|las|del|y|millones|millón|ronda|nuevo|nueva|cuarto)\b", re.I)
 
 
 def idioma(texto):
-    """Idioma do título da matéria (a versão em inglês mostra títulos como publicados, em português ou inglês)."""
+    """Idioma do título da matéria (a versão em inglês mostra títulos como publicados, em português, espanhol ou inglês)."""
+    if ES_MARCAS.search(texto):
+        return "es"
     return "pt-BR" if PT_MARCAS.search(texto) else "en"
 
 
