@@ -59,7 +59,7 @@ CAT_CODES = [c[0] for c in CATEGORIAS]
 CAT_LABEL = {c[0]: c[1] for c in CATEGORIAS}
 FORMATOS = {"texto": "Texto", "video": "Vídeo", "audio": "Áudio"}
 FORMATO_TAG = {"video": "vídeo", "audio": "áudio"}
-IDIOMAS = {"pt": ("pt-BR", "Em português"), "en": ("en", "Em inglês")}
+IDIOMAS = {"pt": ("pt-BR", "Em português"), "en": ("en", "Em inglês"), "es": ("es", "Em espanhol")}
 PAISES = {"BR", "INT"}
 MESES = {"pt": "jan fev mar abr mai jun jul ago set out nov dez".split(),
          "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()}
@@ -78,7 +78,7 @@ COLUMNS = [
     ("url", "URL", 50, "Link direto, sem parâmetro de rastreio (utm_, fbclid...)."),
     ("categoria", "Categoria", 12, "perfil, tese, movimento ou portfolio: o que a peça prova sobre você."),
     ("formato", "Formato", 10, "texto, video ou audio."),
-    ("idioma", "Idioma", 8, "pt ou en."),
+    ("idioma", "Idioma", 8, "pt, en ou es."),
     ("assinado", "Assinado", 10, "x = escrito por você. Ganha 'por Romero' e vai para Textos assinados."),
     ("empresa", "Empresa", 18, "Só na categoria portfolio. Nome como está no portfolio.xlsx."),
     ("paywall", "Paywall", 9, "x = marca 'assinantes' no item."),
@@ -930,7 +930,7 @@ def write_xlsx(rows, vehicles, path, capas=()):
     listv("destaque", POSICOES, f"Use um número de 1 a {DESTAQUES}.")
     listv("categoria", CAT_CODES, "Use perfil, tese, movimento ou portfolio.")
     listv("formato", list(FORMATOS), "Use texto, video ou audio.")
-    listv("idioma", list(IDIOMAS), "Use pt ou en.")
+    listv("idioma", list(IDIOMAS), "Use pt, en ou es.")
     ws.freeze_panes = "F2"
 
     wv = wb.create_sheet(SHEET_V)
